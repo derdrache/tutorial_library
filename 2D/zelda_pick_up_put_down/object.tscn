@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bey6m111iu7ib"]
+
+[ext_resource type="Script" uid="uid://b76f7dnfx1xov" path="res://zelda_pick_up_put_down/object.gd" id="1_3xuqs"]
+[ext_resource type="Texture2D" uid="uid://s7wsuan4mm6f" path="res://Jar_SpriteSheet.png" id="2_0i3lm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52qdk"]
+size = Vector2(12, 14)
+
+[node name="Object" type="StaticBody2D" unique_id=2108380212]
+script = ExtResource("1_3xuqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1506687829]
+position = Vector2(0, -2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_0i3lm")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=405378257]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_52qdk")
