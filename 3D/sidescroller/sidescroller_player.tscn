@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://winxh60b0rf6"]
+
+[ext_resource type="PackedScene" uid="uid://p1kht8vp5mn7" path="res://assets/character/Knight.glb" id="1_gedj6"]
+[ext_resource type="Script" uid="uid://h1yo1wif3cd" path="res://sidescroller/sidescroller_player.gd" id="1_qg8pm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_52qdk"]
+
+[node name="SidescrollerPlayer" type="CharacterBody3D" unique_id=1245684798]
+script = ExtResource("1_qg8pm")
+
+[node name="Knight" parent="." unique_id=1659615003 instance=ExtResource("1_gedj6")]
+
+[node name="1H_Sword_Offhand" parent="Knight/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="0" unique_id=254451280]
+visible = false
+
+[node name="Badge_Shield" parent="Knight/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="1" unique_id=2118106251]
+visible = false
+
+[node name="Rectangle_Shield" parent="Knight/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="2" unique_id=805326512]
+visible = false
+
+[node name="Round_Shield" parent="Knight/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="3" unique_id=478990105]
+visible = false
+
+[node name="2H_Sword" parent="Knight/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="6" unique_id=2042577883]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1898789200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_52qdk")
+
+[editable path="Knight"]

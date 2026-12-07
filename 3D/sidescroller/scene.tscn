@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://chiiugcrg2hec"]
+
+[ext_resource type="PackedScene" uid="uid://cal53gbed2hrs" path="res://collection/world_environment.tscn" id="1_idat8"]
+[ext_resource type="Texture2D" uid="uid://2p6a0hw0jqgg" path="res://assets/prototype/Dark/texture_01.png" id="2_8gyap"]
+[ext_resource type="Texture2D" uid="uid://dihcw4uqc43n1" path="res://assets/prototype/Green/texture_01.png" id="3_s62t7"]
+[ext_resource type="PackedScene" uid="uid://bw57l2kpp44bq" path="res://sidescroller/sidescroller_path.tscn" id="4_u3cyc"]
+[ext_resource type="PackedScene" uid="uid://winxh60b0rf6" path="res://sidescroller/sidescroller_player.tscn" id="5_m7jmp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ni31j"]
+albedo_texture = ExtResource("2_8gyap")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nxogm"]
+size = Vector2(200, 200)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3253y"]
+points = PackedVector3Array(-100, 0, -100, -100, 0, 100, 100, 0, -100, 100, 0, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xlvrw"]
+albedo_texture = ExtResource("3_s62t7")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m7jmp"]
+size = Vector3(10, 10, 10)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_y2354"]
+points = PackedVector3Array(5, 5, 5, 5, 5, -5, -5, 5, 5, 5, -5, 5, 5, -5, -5, -5, 5, -5, -5, -5, 5, -5, -5, -5)
+
+[sub_resource type="Curve3D" id="Curve3D_m7jmp"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 20.046667, 0.04170227, -19.771065, 0, 0, 0, 0, 0, 0, 9.762011, 0.04170227, -19.847246, 0, 0, 0, 0, 0, 0, 5.4957905, 0.04170227, -14.971559, 0, 0, 0, 0, 0, 0, 4.1244984, 0.04170227, -8.191307, 0, 0, 0, 0, 0, 0, 3.6674023, 0.04170227, 3.2360823, 0, 0, 0, 0, 0, 0, 3.9721355, 0.04170227, 12.682725, 0, 0, 0, 0, 0, 0, 8.619272, 0.04170227, 17.558407, 0, 0, 0, 0, 0, 0, 19.818113, 0.04170227, 20.148617, 0, 0, 0, 0, 0, 0, 31.778784, 0.04170227, 23.11974, 0, 0, 0, 0, 0, 0, 47.24385, 0.04170227, 23.805384, 0, 0, 0, 0, 0, 0, 58.74743, 0.04170227, 23.805384),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 11
+
+[node name="Scene" type="Node3D" unique_id=50537297]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=74530962]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" parent="." unique_id=2051013469 instance=ExtResource("1_idat8")]
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=402463697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002986908, 0.04170227, 0.021970749)
+material_override = SubResource("StandardMaterial3D_ni31j")
+mesh = SubResource("PlaneMesh_nxogm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=380379441]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1203664378]
+shape = SubResource("ConvexPolygonShape3D_3253y")
+
+[node name="Block" type="MeshInstance3D" parent="." unique_id=1790528403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.97248, 4.702011, 0)
+material_override = SubResource("StandardMaterial3D_xlvrw")
+mesh = SubResource("BoxMesh_m7jmp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Block" unique_id=156244303]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Block/StaticBody3D" unique_id=799634029]
+shape = SubResource("ConvexPolygonShape3D_y2354")
+
+[node name="SidescrollerPath" parent="." unique_id=1937634935 instance=ExtResource("4_u3cyc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0939198, 0)
+curve = SubResource("Curve3D_m7jmp")
+debug_custom_color = Color(1, 0, 0, 1)
+
+[node name="SidescrollerPlayer" parent="." unique_id=1245684798 node_paths=PackedStringArray("path") instance=ExtResource("5_m7jmp")]
+path = NodePath("../SidescrollerPath")

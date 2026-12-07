@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bw57l2kpp44bq"]
+
+[ext_resource type="Script" uid="uid://obx07osycpqx" path="res://sidescroller/sidescroller_path.gd" id="1_03ovk"]
+[ext_resource type="PackedScene" uid="uid://bepe6frwaxnhc" path="res://sidescroller/smooth_camera.tscn" id="2_dni00"]
+
+[sub_resource type="Curve3D" id="Curve3D_dni00"]
+resource_local_to_scene = true
+
+[node name="SidescrollerPath" type="Path3D" unique_id=1937634935]
+curve = SubResource("Curve3D_dni00")
+script = ExtResource("1_03ovk")
+
+[node name="movementPathFollow" type="PathFollow3D" parent="." unique_id=183705647]
+use_model_front = true
+loop = false
+
+[node name="SmoothCamera" parent="movementPathFollow" unique_id=153441212 instance=ExtResource("2_dni00")]
+
+[node name="nextPositionPathFollow" type="PathFollow3D" parent="." unique_id=1434505606]
+loop = false
