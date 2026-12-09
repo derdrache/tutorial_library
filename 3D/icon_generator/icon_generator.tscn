@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c4bkytgc4omhg"]
+
+[ext_resource type="Script" uid="uid://ddvbajbr0u1o3" path="res://icon_generator/icon_generator.gd" id="1_f4e6w"]
+[ext_resource type="PackedScene" uid="uid://p1kht8vp5mn7" path="res://assets/character/Knight.glb" id="1_u0lkb"]
+[ext_resource type="PackedScene" uid="uid://dwdenily347b7" path="res://carrot.glb" id="3_k8y1p"]
+[ext_resource type="PackedScene" uid="uid://b64axbs11qe10" path="res://shark/plushie_shark.glb" id="4_8glpy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u0lkb"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_f4e6w"]
+sky_material = SubResource("ProceduralSkyMaterial_u0lkb")
+
+[sub_resource type="Environment" id="Environment_p8v0e"]
+background_mode = 2
+sky = SubResource("Sky_f4e6w")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8y1p"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_52qdk"]
+material = SubResource("StandardMaterial3D_k8y1p")
+size = Vector2(10, 10)
+
+[node name="IconGenerator" type="Node3D" unique_id=1958612605]
+script = ExtResource("1_f4e6w")
+objectName = "Shark"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=777968376]
+environment = SubResource("Environment_p8v0e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1056620359]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -1.0727763)
+mesh = SubResource("PlaneMesh_52qdk")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=865319131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.7017334)
+light_energy = 3.0
+light_specular = 0.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1610790235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.757093)
+projection = 1
+size = 2.4
+
+[node name="Objects" type="Node3D" parent="." unique_id=606795964]
+
+[node name="carrot" parent="Objects" unique_id=424005465 instance=ExtResource("3_k8y1p")]
+transform = Transform3D(0.9579977, -0.2704979, 0.09524275, -0.28335053, -0.944005, 0.16901806, 0.0441906, -0.188906, -0.9810003, 0, 0, 0)
+visible = false
+
+[node name="Knight" parent="Objects" unique_id=1659615003 instance=ExtResource("1_u0lkb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1728219, 0)
+visible = false
+
+[node name="Sketchfab_Scene" parent="Objects" unique_id=220876417 instance=ExtResource("4_8glpy")]
+transform = Transform3D(0.89369494, 0.15894522, 0.419578, -1.0327778e-08, 0.935149, -0.3542547, -0.44867516, 0.31659564, 0.8357379, 0.17659283, -0.41410542, 0)
