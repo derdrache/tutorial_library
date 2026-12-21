@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://cnih1rcgxwlgp"]
+
+[ext_resource type="Script" uid="uid://43e8hhfonx5a" path="res://Multiplayer UI/multiplayer.gd" id="1_o4y1c"]
+
+[node name="Multiplayer" type="Control" unique_id=1545571666]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o4y1c")
+
+[node name="StartContainer" type="VBoxContainer" parent="." unique_id=898232333]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StartContainer" unique_id=398344780]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_constants/separation = 100
+
+[node name="StartCreateGameButton" type="Button" parent="StartContainer/VBoxContainer" unique_id=1403634823]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Create Game"
+
+[node name="StartJoinGameButton" type="Button" parent="StartContainer/VBoxContainer" unique_id=373655675]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Join Game"
+
+[node name="CreateGameContainer" type="VBoxContainer" parent="." unique_id=1619746682]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.5
+offset_top = -85.0
+offset_right = 128.5
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreateGameContainer" unique_id=770210851]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CreateGameContainer/VBoxContainer" unique_id=691885378]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 60
+text = "Server IP"
+
+[node name="GameIPLabel" type="Label" parent="CreateGameContainer/VBoxContainer" unique_id=811718006]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 60
+text = "192.168.1.1"
+
+[node name="StartGameButton" type="Button" parent="CreateGameContainer" unique_id=1157692232]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Create Game"
+
+[node name="JoinGameContainer" type="VBoxContainer" parent="." unique_id=1366005344]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 100
+
+[node name="HBoxContainer" type="HBoxContainer" parent="JoinGameContainer" unique_id=1812996283]
+layout_mode = 2
+
+[node name="ipInput1" type="LineEdit" parent="JoinGameContainer/HBoxContainer" unique_id=1377693364]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+text = "192"
+alignment = 1
+
+[node name="Label" type="Label" parent="JoinGameContainer/HBoxContainer" unique_id=1393120789]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 60
+text = "."
+vertical_alignment = 2
+
+[node name="ipInput2" type="LineEdit" parent="JoinGameContainer/HBoxContainer" unique_id=1046397615]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+text = "168"
+alignment = 1
+
+[node name="Label2" type="Label" parent="JoinGameContainer/HBoxContainer" unique_id=1416121429]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 60
+text = "."
+vertical_alignment = 2
+
+[node name="ipInput3" type="LineEdit" parent="JoinGameContainer/HBoxContainer" unique_id=1729569400]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+text = "1"
+alignment = 1
+
+[node name="Label3" type="Label" parent="JoinGameContainer/HBoxContainer" unique_id=987292746]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 60
+text = "."
+vertical_alignment = 2
+
+[node name="ipInput4" type="LineEdit" parent="JoinGameContainer/HBoxContainer" unique_id=661516929]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+text = "1"
+alignment = 1
+
+[node name="JoinGameButton" type="Button" parent="JoinGameContainer" unique_id=850216000]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 60
+text = "Join Game"
+
+[connection signal="pressed" from="StartContainer/VBoxContainer/StartCreateGameButton" to="." method="_on_start_create_game_button_pressed"]
+[connection signal="pressed" from="StartContainer/VBoxContainer/StartJoinGameButton" to="." method="_on_start_join_game_button_pressed"]
+[connection signal="pressed" from="CreateGameContainer/StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="JoinGameContainer/JoinGameButton" to="." method="_on_join_game_button_pressed"]
