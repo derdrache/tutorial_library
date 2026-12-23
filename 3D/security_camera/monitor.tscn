@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://jha7us24gxbv"]
+
+[ext_resource type="Script" uid="uid://b1dwapwk5rllx" path="res://security_camera/monitor.gd" id="1_fa1fk"]
+[ext_resource type="PackedScene" uid="uid://bpmjah86y1qyk" path="res://Monitor_32.gltf" id="1_qh22o"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_j2pjv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chwvg"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_j2pjv")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_52qdk"]
+size = Vector2(2, 1.15)
+
+[node name="Monitor" type="Node3D" unique_id=334522843]
+script = ExtResource("1_fa1fk")
+
+[node name="Monitor_32" parent="." unique_id=352302078 instance=ExtResource("1_qh22o")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1178639203]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.95966876, 0.24133448)
+material_overlay = SubResource("StandardMaterial3D_chwvg")
+mesh = SubResource("PlaneMesh_52qdk")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1807539703]

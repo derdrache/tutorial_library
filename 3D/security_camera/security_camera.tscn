@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cus0voxmuvab3"]
+
+[ext_resource type="PackedScene" uid="uid://c3sl0r68xsukw" path="res://camera_model/scene.gltf" id="1_ic0dy"]
+
+[node name="SecurityCamera" type="Camera3D" unique_id=2128352344]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1547094643 instance=ExtResource("1_ic0dy")]
+transform = Transform3D(-0.9659258, 0, -0.25881892, 0, 1, 0, 0.25881892, 0, -0.9659258, 0.029311208, -0.27498007, 0.61831874)
