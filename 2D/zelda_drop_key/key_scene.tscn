@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://8iup1xft6po8"]
+
+[ext_resource type="Script" uid="uid://br786ynsp1o23" path="res://zelda_drop_key/key_scene.gd" id="1_kmnpd"]
+[ext_resource type="Texture2D" uid="uid://cfu63c8675csn" path="res://keye_single.png" id="1_sritu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52qdk"]
+size = Vector2(16, 27.5)
+
+[node name="KeyScene" type="Area2D" unique_id=82131820]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_kmnpd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1037415807]
+texture = ExtResource("1_sritu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1199735600]
+position = Vector2(0, 1.25)
+shape = SubResource("RectangleShape2D_52qdk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
