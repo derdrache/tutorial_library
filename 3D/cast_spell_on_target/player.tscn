@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ctv16p2pgonec"]
+
+[ext_resource type="Script" uid="uid://biobfq66bsj2n" path="res://cast_spell_on_target/player.gd" id="1_xf46u"]
+[ext_resource type="PackedScene" uid="uid://p1kht8vp5mn7" path="res://assets/character/Knight.glb" id="2_ksf4b"]
+[ext_resource type="PackedScene" uid="uid://c5crtsea6h2c7" path="res://collection/2026/third_person_camera/third_person_camera.tscn" id="3_mds57"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1857933427]
+script = ExtResource("1_xf46u")
+
+[node name="model" parent="." unique_id=1659615003 instance=ExtResource("2_ksf4b")]
+
+[node name="1H_Sword_Offhand" parent="model/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="0" unique_id=254451280]
+visible = false
+
+[node name="Badge_Shield" parent="model/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="1" unique_id=2118106251]
+visible = false
+
+[node name="Rectangle_Shield" parent="model/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="2" unique_id=805326512]
+visible = false
+
+[node name="Round_Shield" parent="model/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="3" unique_id=478990105]
+visible = false
+
+[node name="2H_Sword" parent="model/Rig/Skeleton3D" parent_id_path=PackedInt32Array(1659615003, 2023352176) index="6" unique_id=2042577883]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=421442314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_onrkg")
+
+[node name="thirdPersonCamera" parent="." unique_id=2040007780 instance=ExtResource("3_mds57")]
+transform = Transform3D(-1, 2.262668e-08, -8.444392e-08, 0, 0.9659258, 0.25881904, 8.742278e-08, 0.25881904, -0.9659258, 0, 2, 0)
+
+[node name="CastCooldown" type="Timer" parent="." unique_id=416431562]
+wait_time = 2.0
+one_shot = true
+
+[editable path="model"]

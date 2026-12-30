@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c7i1nf2qwyr41"]
+
+[ext_resource type="Script" uid="uid://cs3iefc6wndx1" path="res://cast_spell_on_target/projectile.gd" id="1_a85iw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_52qdk"]
+size = Vector3(1, 1, 0.1784668)
+
+[node name="Projectile" type="Area3D" unique_id=1169978952]
+script = ExtResource("1_a85iw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=759184498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.111450195)
+shape = SubResource("BoxShape3D_52qdk")
