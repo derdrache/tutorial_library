@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cd7dkl0b1en8y"]
+
+[ext_resource type="Texture2D" uid="uid://bsd6mw7mtd7ax" path="res://assets/zelda/Legend_Spider_Dungeon.png" id="1_ba8gm"]
+[ext_resource type="Script" uid="uid://djifddh767eg4" path="res://zelda_open_door_with_key/door.gd" id="1_v6xrn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52qdk"]
+size = Vector2(32, 32)
+
+[node name="Door" type="StaticBody2D" unique_id=1735410097]
+script = ExtResource("1_v6xrn")
+
+[node name="openDoors" type="Node2D" parent="." unique_id=1441186783]
+
+[node name="doorDown" type="Sprite2D" parent="openDoors" unique_id=1817481906]
+visible = false
+texture = ExtResource("1_ba8gm")
+region_enabled = true
+region_rect = Rect2(32, 624, 32, 32)
+
+[node name="doorTop" type="Sprite2D" parent="openDoors" unique_id=1582785751]
+texture = ExtResource("1_ba8gm")
+region_enabled = true
+region_rect = Rect2(32, 464, 32, 32)
+
+[node name="doorLeft" type="Sprite2D" parent="openDoors" unique_id=1772285905]
+visible = false
+texture = ExtResource("1_ba8gm")
+region_enabled = true
+region_rect = Rect2(64, 432, 32, 32)
+
+[node name="doorRight" type="Sprite2D" parent="openDoors" unique_id=123103545]
+visible = false
+texture = ExtResource("1_ba8gm")
+region_enabled = true
+region_rect = Rect2(0, 432, 32, 32)
+
+[node name="closeDoors" type="Node2D" parent="." unique_id=218529779]
+visible = false
+
+[node name="doorDown" type="Sprite2D" parent="closeDoors" unique_id=1723392875]
+texture = ExtResource("1_ba8gm")
+region_enabled = true
+region_rect = Rect2(144, 512, 32, 32)
+
+[node name="doorTop" type="Sprite2D" parent="closeDoors" unique_id=1395438247]
+texture = ExtResource("1_ba8gm")
+region_enabled = true
+region_rect = Rect2(144, 576, 32, 32)
+
+[node name="doorLeft" type="Sprite2D" parent="closeDoors" unique_id=756205435]
+texture = ExtResource("1_ba8gm")
+region_enabled = true
+region_rect = Rect2(176, 544, 32, 32)
+
+[node name="doorRight" type="Sprite2D" parent="closeDoors" unique_id=675956095]
+texture = ExtResource("1_ba8gm")
+region_enabled = true
+region_rect = Rect2(112, 544, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193660358]
+visible = false
+shape = SubResource("RectangleShape2D_52qdk")
